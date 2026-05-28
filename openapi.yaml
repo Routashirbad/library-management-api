@@ -1,0 +1,70 @@
+openapi: 3.0.3
+
+info:
+  title: Library Management API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+
+paths:
+
+  /api/info:
+    get:
+      summary: Get application info
+
+  /api/authors:
+    post:
+      summary: Create author
+    get:
+      summary: Get all authors
+
+  /api/authors/{id}:
+    get:
+      summary: Get author by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    put:
+      summary: Update author
+
+  /api/books:
+    post:
+      summary: Create book
+    get:
+      summary: Get all books
+
+  /api/books/{id}:
+    get:
+      summary: Get book by id
+    put:
+      summary: Update book
+    delete:
+      summary: Delete book
+
+  /api/members:
+    post:
+      summary: Create member
+    get:
+      summary: Get all members
+
+  /api/members/{id}:
+    get:
+      summary: Get member by id
+    put:
+      summary: Update member
+
+  /api/members/{id}/borrows:
+    get:
+      summary: Get borrow history
+
+  /api/borrows:
+    post:
+      summary: Borrow a book
+
+  /api/borrows/{id}/return:
+    put:
+      summary: Return book
